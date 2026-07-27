@@ -22,7 +22,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 const tickets = [
   { id: 1, name: "Maya Chen", initials: "MC", subject: "Unable to update billing details", preview: "I keep getting an error when I try to...", time: "2m", priority: "Urgent", sentiment: "Frustrated", color: "#f4a89f" },
@@ -45,12 +45,58 @@ export default function Home() {
   const [reply, setReply] = useState("");
   const [generating, setGenerating] = useState(false);
   const [showProfile, setShowProfile] = useState(true);
+  const [agent, setAgent] = useState("HD");
+  const [saveState, setSaveState] = useState<"ready" | "saving" | "saved" | "error">("ready");
 
-  function sendReply(event: FormEvent) {
+  useEffect(() => {
+    fetch("/api/session")
+      .then((response) => response.json())
+      .then(({ user }) => {
+        if (!user) return;
+        const initials = user.displayName.split(/\s+/).map((part: string) => part[0]).join("").slice(0, 2).toUpperCase();
+        setAgent(initials || "HD");
+      })
+      .catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    setMessages(initialChat);
+    setSaveState("ready");
+    fetch(`/api/replies?ticketId=${activeTicket}`)
+      .then((response) => {
+        if (!response.ok) throw new Error("Replies unavailable");
+        return response.json();
+      })
+      .then(({ replies: savedReplies }) => {
+        const restored = savedReplies.map((item: { body: string; createdAt: string }) => ({
+          from: "agent" as const,
+          text: item.body,
+          time: new Date(item.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
+        }));
+        setMessages([...initialChat, ...restored]);
+        if (restored.length) setSaveState("saved");
+      })
+      .catch(() => setSaveState("error"));
+  }, [activeTicket]);
+
+  async function sendReply(event: FormEvent) {
     event.preventDefault();
     if (!reply.trim()) return;
-    setMessages((current) => [...current, { from: "agent", text: reply.trim(), time: "Now" }]);
+    const body = reply.trim();
+    setMessages((current) => [...current, { from: "agent", text: body, time: "Now" }]);
     setReply("");
+    setSaveState("saving");
+    try {
+      const response = await fetch("/api/replies", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ticketId: activeTicket, body }),
+      });
+      if (!response.ok) throw new Error("Save failed");
+      setSaveState("saved");
+    } catch {
+      setSaveState("error");
+    }
   }
 
   function generateReply() {
@@ -74,7 +120,7 @@ export default function Home() {
         <div className="rail-bottom">
           <button aria-label="Help"><CircleHelp size={18} /></button>
           <button aria-label="Settings"><Settings size={18} /></button>
-          <span className="avatar avatar-me">HD</span>
+          <span className="avatar avatar-me" title="Signed-in agent">{agent}</span>
         </div>
       </aside>
 
@@ -127,7 +173,7 @@ export default function Home() {
         </div>
 
         <form className="composer" onSubmit={sendReply}>
-          <div className="composer-top"><button type="button">Reply <ChevronDown size={14} /></button><span>to maya@acmestudios.co</span></div>
+          <div className="composer-top"><button type="button">Reply <ChevronDown size={14} /></button><span>to maya@acmestudios.co</span><span className={`save-state ${saveState}`}>{saveState === "saving" ? "Saving…" : saveState === "saved" ? "Saved" : saveState === "error" ? "Demo mode" : ""}</span></div>
           <textarea value={reply} onChange={(event) => setReply(event.target.value)} placeholder="Write a reply..." aria-label="Reply" />
           <div className="composer-bottom">
             <div><button type="button" aria-label="Add attachment"><Plus size={17} /></button><button type="button"><Zap size={16} /> Saved reply</button></div>
