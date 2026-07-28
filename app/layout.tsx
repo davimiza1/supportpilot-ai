@@ -6,7 +6,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://supportpilot-ai.do-minicalberter8273.chatgpt.site"),
+  metadataBase: new URL("https://supportpilot-ai-chi.vercel.app"),
   title: "SupportPilot AI — Smarter customer support",
   description: "An AI-assisted customer support workspace for faster, more thoughtful conversations.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },

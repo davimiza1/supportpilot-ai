@@ -2,7 +2,7 @@
 
 An AI-assisted customer support workspace designed to help teams understand customer context, draft thoughtful replies, and resolve conversations faster.
 
-[Live demo](https://supportpilot-ai.do-minicalberter8273.chatgpt.site) · [Source code](https://github.com/davimiza1/supportpilot-ai)
+[Live demo](https://supportpilot-ai-chi.vercel.app) · [Source code](https://github.com/davimiza1/supportpilot-ai)
 
 ![SupportPilot AI product preview](public/og.png)
 
