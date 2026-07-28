@@ -32,7 +32,7 @@ export default function LandingPage() {
             <Link className="hero-primary" href="/workspace">Explore the workspace <ArrowRight size={16} /></Link>
             <a className="hero-secondary" href="https://github.com/davimiza1/supportpilot-ai" target="_blank" rel="noreferrer">View source code</a>
           </div>
-          <div className="trust-row"><span><CheckCircle2 size={14} /> Free demo</span><span><ShieldCheck size={14} /> Secure sign-in</span><span><Gauge size={14} /> Responsive UI</span></div>
+          <div className="trust-row"><span><CheckCircle2 size={14} /> Free demo</span><span><ShieldCheck size={14} /> Public deployment</span><span><Gauge size={14} /> Responsive UI</span></div>
         </div>
         <div className="hero-product"><div className="product-glow" /><Image src="/og.png" alt="SupportPilot AI customer support dashboard" width={1200} height={630} priority /></div>
       </section>
@@ -43,12 +43,12 @@ export default function LandingPage() {
       </section>
 
       <section className="feature-section" id="features">
-        <div className="section-heading"><span>Built for focus</span><h2>Everything an agent needs.<br />Nothing they don’t.</h2><p>A polished frontend case study combining product design, application state, persistence, authentication, and responsive interaction.</p></div>
+        <div className="section-heading"><span>Built for focus</span><h2>Everything an agent needs.<br />Nothing they don’t.</h2><p>A polished frontend case study combining product design, application state, API workflows, and responsive interaction.</p></div>
         <div className="feature-grid">{features.map(({ icon: Icon, title, copy }, index) => <article key={title}><span className="feature-number">0{index + 1}</span><div className="feature-icon"><Icon size={20} /></div><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </section>
 
       <section className="case-study" id="case-study">
-        <div><span className="eyebrow">Portfolio case study</span><h2>Designed like a real SaaS product.</h2><p>SupportPilot demonstrates end-to-end frontend thinking—from information architecture and reusable interface patterns to secure user-specific data and production deployment.</p><ul><li>Next.js and TypeScript</li><li>Cloud database persistence</li><li>Authenticated user state</li><li>Accessible responsive controls</li></ul></div>
+        <div><span className="eyebrow">Portfolio case study</span><h2>Designed like a real SaaS product.</h2><p>SupportPilot demonstrates end-to-end frontend thinking—from information architecture and reusable interface patterns to server API routes and production deployment.</p><ul><li>Next.js and TypeScript</li><li>Vercel server functions</li><li>Interactive application state</li><li>Accessible responsive controls</li></ul></div>
         <div className="case-card"><Sparkles size={24} /><h3>Ready to explore?</h3><p>Open the interactive workspace and try the dashboard, inbox filters, customer records, saved replies, AI drafting, and ticket actions.</p><Link href="/workspace">Launch SupportPilot <ArrowRight size={16} /></Link></div>
       </section>
 

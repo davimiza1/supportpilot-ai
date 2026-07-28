@@ -19,14 +19,13 @@ Support tools are a strong frontend challenge: they combine dense information, f
 - AI-assisted draft replies and contextual response guidance
 - Saved replies, internal notes, and attachment selection
 - Customer profiles, sentiment, plan, and conversation context
-- User-specific replies and ticket-state persistence
-- Secure signed-in identity and responsive mobile layout
+- Server-backed demo replies and ticket-state workflows
+- Public Vercel deployment and responsive mobile layout
 
 ## Technology
 
 - Next.js, React, and TypeScript
-- Vinext and Cloudflare Workers-compatible deployment
-- Cloudflare D1 with Drizzle ORM
+- Next.js server functions on Vercel
 - Lucide React icons
 - CSS Grid, Flexbox, and responsive breakpoints
 - GitHub for source control
@@ -35,9 +34,9 @@ Support tools are a strong frontend challenge: they combine dense information, f
 
 - `/` — product landing page and portfolio case study
 - `/workspace` — interactive customer-support application
-- `/api/replies` — authenticated reply persistence
-- `/api/ticket-state` — authenticated ticket status and priority persistence
-- `/api/session` — signed-in agent identity
+- `/api/replies` — demo reply workflow
+- `/api/ticket-state` — ticket status and priority workflow
+- `/api/session` — demo agent identity
 
 ## Run locally
 
@@ -58,6 +57,7 @@ The deployed portfolio version does not require a paid AI API. AI drafting is si
 
 ## Roadmap
 
+- Add Supabase authentication and durable user data
 - Persist newly created customer records and conversations
 - Add team assignment and activity history
 - Add knowledge-base authoring
